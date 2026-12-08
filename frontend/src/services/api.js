@@ -7,7 +7,7 @@ const api = axios.create({
         "Content-Type" : "application/jason",
     },
 
-})
+});
 
 // Ajouter automatiquement les tokens JWT aux requetes 
 

@@ -12,6 +12,7 @@ class AccountUser:
         self.email = compte.email
         self.role = compte.id_role.nom
         self.employe_id = compte.id_employe_id
+        self.candidat_id = compte.id_candidat_id
         self.is_authenticated = True
         self.is_anonymous = False
 

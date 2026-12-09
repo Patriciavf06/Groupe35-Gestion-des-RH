@@ -1,73 +1,82 @@
-# Rh_management
+# RH Management – Groupe 35
 
-## Présentation du projet
+Application web de gestion RH : frontend React/Vite, API Django REST Framework et base PostgreSQL existante.
 
-**Rh_management** est une application web de gestion des ressources humaines destinée aux PME. Elle vise à centraliser et simplifier les principales opérations administratives liées à la gestion du personnel : recrutement, paie, gestion des contrats, affectations et suivi des activités RH.
+## 1. Préparer PostgreSQL
 
-Le projet est réalisé dans le cadre d'un travail collaboratif en équipe de trois personnes.
+1. Créer une base PostgreSQL nommée `rh_management`.
+2. Exécuter `database/rh_management_schema_v1.sql` dans cette base.
+3. Charger le jeu de données de test fourni par l'équipe (897 lignes annoncées dans le cahier des charges), s'il est disponible séparément.
+4. Vérifier qu'au moins un compte actif existe dans `comptes`, qu'il est associé à un rôle et que `mot_de_passe_hash` contient un hash Django (`make_password`), pas un mot de passe en clair.
 
-## Modules fonctionnels — V1
+> L'archive fournie contient le schéma SQL mais pas de script d'insertion du jeu de test ni de mots de passe de démonstration. L'application ne crée donc pas de faux comptes. La connexion utilise les comptes réellement présents dans PostgreSQL.
 
-### 1. Gestion des utilisateurs et des accès
-- Création des comptes employés par le RH.
-- Génération automatique de mots de passe temporaires.
-- Modification obligatoire du mot de passe à la première connexion.
-- Gestion des rôles et des droits d'accès.
+## 2. Démarrer le backend
 
-### 2. Recrutement
-- Publication des offres d'emploi.
-- Soumission des candidatures par les candidats.
-- Consultation et évaluation des candidatures par le RH.
-- Présélection ou rejet des candidatures.
-- Planification des entretiens et enregistrement de leurs résultats.
+```powershell
+cd Backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
 
-### 3. Paie et rémunération
-- Définition des périodes de paie.
-- Saisie des composants salariaux : salaire de base, primes, indemnités, retenues et autres éléments.
-- Calcul des montants nets.
-- Génération des bulletins de paie individuels.
-- Validation globale des périodes de paie par le RH.
-- Publication des bulletins après validation.
-- Consultation des bulletins par les employés.
+Renseigner `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` et `DB_PORT` dans `Backend/.env`, puis :
 
-### 4. Gestion administrative du personnel
-- Gestion des contrats de travail.
-- Suivi des contrats arrivant à expiration.
-- Gestion des affectations des employés.
-- Gestion des demandes de permission et de leur suivi.
+```powershell
+python manage.py check
+python manage.py test accounts rh
+python manage.py runserver
+```
 
-### 5. Tableau de bord
-- Suivi des effectifs.
-- Suivi des candidatures et des offres d'emploi.
-- Analyse du taux de présélection.
-- Suivi de la masse salariale.
-- Suivi des permissions.
-- Consultation des indicateurs selon le rôle de l'utilisateur.
+L'API est disponible sur `http://127.0.0.1:8000/api/` et le contrôle de santé sur `/api/health/`.
 
-## Stack technique
+Les modèles métier utilisent `managed = False` : ne pas exécuter de migrations Django pour créer ou modifier les tables RH.
 
-| Technologie | Utilisation |
-|---|---|
-| React.js | Développement de l'interface utilisateur (Frontend). |
-| Python | Langage de programmation du Backend. |
-| Django | Framework de développement Backend. |
-| Django REST Framework | Création des API REST. |
-| PostgreSQL | Système de gestion de base de données relationnelle. |
-| Bootstrap 5 | Mise en forme et responsive design. |
-| Chart.js | Visualisation des indicateurs et statistiques. |
-| Git / GitHub | Gestion du code source et collaboration. |
+## 3. Démarrer le frontend
 
-## Architecture
+Dans un autre terminal :
 
-L'application repose sur une architecture séparant le Frontend et le Backend :
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env
+npm run dev
+```
 
-- **Frontend :** React.js assure l'affichage, la navigation et les interactions avec les utilisateurs.
-- **Backend :** Django gère la logique métier, l'authentification, les autorisations et les traitements.
-- **API :** Django REST Framework assure la communication entre le Frontend et le Backend.
-- **Base de données :** PostgreSQL assure le stockage et la gestion des données.
+Par défaut, Vite appelle `http://127.0.0.1:8000/api/`. Modifier `VITE_API_URL` dans `frontend/.env` si nécessaire.
 
-## État du projet
+## 4. Pages et navigation intégrées
 
-Le périmètre fonctionnel de la première version est défini. La phase actuelle porte sur la validation du modèle de données, la préparation de l'architecture technique et la mise en place de l'environnement de développement.
+L'interface comporte une navigation latérale filtrée selon le rôle et les pages suivantes :
 
-Les fonctionnalités présentées dans ce document constituent le périmètre cible de la V1. Leur implémentation sera réalisée progressivement.
+1. Connexion sécurisée.
+2. Tableau de bord avec indicateurs, effectifs par service et candidatures par étape.
+3. Offres d'emploi : création, publication/clôture, consultation et candidature.
+4. Candidatures : suivi et changement d'étape par le RH.
+5. Entretiens : planification et consultation des rendez-vous.
+6. Besoins en personnel : expression par le chef de service et décision RH.
+7. Personnel et contrats : consultation des employés, création des contrats et affectations.
+8. Permissions et heures supplémentaires : demande, déclaration et validation selon le rôle.
+9. Paie et bulletins : ouverture des périodes, génération des bulletins, ajout d'éléments et recalcul du net.
+10. Espace employé : consultation des contrats, permissions et bulletins personnels.
+11. Droit du travail et conformité : repères légaux cités dans le cahier des charges.
+
+Les routes React sont protégées et les menus sont adaptés au rôle : Responsable RH, Administrateur, Chef de service, Employé ou Candidat. Les contrôles côté Django restent la référence de sécurité.
+
+## 5. Sécurité et limites
+
+- Les autorisations sont vérifiées côté Django, indépendamment des menus React.
+- Les candidats ne voient que les offres publiées, leurs candidatures et leurs entretiens.
+- Les employés ne voient que leurs propres données personnelles autorisées.
+- Les chefs de service sont limités aux données de leur service pour les ressources concernées.
+- La génération initiale des bulletins reprend le salaire de base et les heures supplémentaires validées ; les primes, retenues et cotisations peuvent ensuite être ajoutées comme éléments de paie. Les règles réglementaires de calcul doivent être validées par l'équipe avant une utilisation réelle.
+- Le référentiel juridique est informatif et doit être vérifié sur les textes officiels à jour.
+- Utiliser exclusivement des données fictives en recette. Ne pas exposer le serveur de développement sur Internet.
+
+## 6. Vérifications réalisées sur cette livraison
+
+- Compilation syntaxique Python : réussie.
+- Analyse syntaxique des fichiers JSX : réussie.
+- Vérification des imports relatifs du frontend : aucune dépendance locale manquante détectée.
+- Le build Vite, les tests Django et la connexion effective à PostgreSQL doivent encore être exécutés sur le poste de développement après installation des dépendances et configuration de la base.

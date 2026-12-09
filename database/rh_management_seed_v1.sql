@@ -138,7 +138,8 @@ FROM (VALUES
  ('TEST-EMP-003', 'Kamga',    'Yannick',    'yannick.kamga@rhmanagement.test',     '+237 600 00 00 06', 'Bonamoussadi, Douala',  '1992-01-12', '2020-10-01', 520000, 'Informatique'),
  ('TEST-EMP-004', 'Onana',    'Sandrine',   'sandrine.onana@rhmanagement.test',    '+237 600 00 00 07', 'Logpom, Douala',        '1994-05-27', '2021-09-13', 480000, 'Informatique'),
  ('TEST-EMP-005', 'Ndongo',   'Hervé',      'herve.ndongo@rhmanagement.test',      '+237 600 00 00 08', 'Kotto, Douala',         '1996-12-03', '2022-03-07', 450000, 'Informatique'),
- ('TEST-EMP-006', 'Biyik',    'Mireille',   'mireille.biyik@rhmanagement.test',    '+237 600 00 00 09', 'Bonapriso, Douala',     '1997-07-19', '2023-01-09', 400000, 'Informatique'),
+ ('TEST-EMP-006', 'Biyik',    'Mireille',   'Q
+ ',    '+237 600 00 00 09', 'Bonapriso, Douala',     '1997-07-19', '2023-01-09', 400000, 'Informatique'),
  ('TEST-EMP-007', 'Etoundi',  'Patrick',    'patrick.etoundi@rhmanagement.test',   '+237 600 00 00 10', 'Bali, Douala',          '1999-03-08', '2024-05-02', 350000, 'Informatique'),
  ('TEST-EMP-008', 'Tagne',    'Larissa',    'larissa.tagne@rhmanagement.test',     '+237 600 00 00 11', 'Akwa, Douala',          '1991-09-21', '2019-11-04', 500000, 'Finance'),
  ('TEST-EMP-009', 'Mvondo',   'Fabrice',    'fabrice.mvondo@rhmanagement.test',    '+237 600 00 00 12', 'Deido, Douala',         '1993-10-05', '2021-04-19', 460000, 'Finance'),

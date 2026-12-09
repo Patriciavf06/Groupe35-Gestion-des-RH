@@ -15,4 +15,4 @@ class LoginSerializer(serializers.Serializer):
         Comptes.objects.filter(pk=compte.pk).update(derniere_connexion=timezone.now())
         refresh = RefreshToken(); refresh["account_id"] = compte.id_compte
         refresh["email"] = compte.email; refresh["role"] = compte.id_role.nom
-        return {"refresh": str(refresh), "access": str(refresh.access_token), "user": {"id": compte.id_compte, "email": compte.email, "role": compte.id_role.nom, "employe_id": compte.id_employe_id}}
+        return {"refresh": str(refresh), "access": str(refresh.access_token), "user": {"id": compte.id_compte, "email": compte.email, "role": compte.id_role.nom, "employe_id": compte.id_employe_id, "candidat_id": compte.id_candidat_id}}
